@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mohamed Tarek — Android product builder</title>
+<meta name="description" content="Mohamed Tarek Salah — Business Information Systems student in Cairo and Android product builder. Twelve apps shipped: Kotlin, Jetpack Compose, glass and depth.">
+<meta name="author" content="Mohamed Tarek Salah">
+<meta name="theme-color" content="#05070e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Tarek — Android product builder">
+<meta property="og:description" content="Business Information Systems student in Cairo. I design and ship Android apps with a bias for glass, depth and motion.">
+<meta property="og:image" content="portrait.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236fe3ff'/%3E%3Cstop offset='1' stop-color='%233b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070b16'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial' font-size='28' font-weight='700' text-anchor='middle' fill='url(%23g)'%3EMT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="backdrop__photo"></div>
+  <div class="backdrop__veil"></div>
+  <div class="backdrop__grain"></div>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<a class="skip" href="#about" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar__inner glass">
+    <a class="brand" href="#top" aria-label="Mohamed Tarek — home">
+      <span class="brand__mark" aria-hidden="true">MT</span>
+      <span class="brand__name" data-i18n="brand.name">Mohamed Tarek</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#capabilities" data-i18n="nav.capabilities">Skills</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#studies" data-i18n="nav.studies">Studies</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="controls">
+      <button class="ctrl" id="langBtn" type="button" aria-label="Switch language">
+        <span class="ctrl__label" id="langLabel">ع</span>
+      </button>
+      <button class="ctrl ctrl--icon" id="themeBtn" type="button" aria-label="Switch theme">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Cairo, Egypt · open to work</p>
+        <h1 class="hero__name" data-i18n="hero.name">Mohamed<br>Tarek</h1>
+        <p class="hero__role" data-i18n="hero.role">Business Information Systems student &amp; Android product builder</p>
+        <p class="hero__lead" data-i18n="hero.lead">I turn ideas into finished Android apps: Kotlin and Jetpack Compose, a bias for glass, depth and motion, and an AI engineering team working beside me.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work"><span data-i18n="hero.cta1">See the work</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#contact" data-i18n="hero.cta2">Get in touch</a>
+        </div>
+        <ul class="hero__chips">
+          <li class="chip glass" data-i18n="hero.chip1">12 apps shipped</li>
+          <li class="chip glass" data-i18n="hero.chip2">Kotlin · Compose</li>
+          <li class="chip glass" data-i18n="hero.chip3">Arabic · English</li>
+        </ul>
+      </div>
+
+      <div class="hero__portrait">
+        <div class="portrait-card glass" data-tilt>
+          <div class="portrait-card__glow" aria-hidden="true"></div>
+          <img class="portrait-card__img" src="portrait.jpg" alt="Portrait of Mohamed Tarek" width="760" height="760" fetchpriority="high">
+          <div class="portrait-card__meta">
+            <span class="dot" aria-hidden="true"></span>
+            <span data-i18n="hero.available">Available for internships</span>
+          </div>
+        </div>
+        <div class="float-card float-card--a glass">
+          <strong>12</strong><span data-i18n="hero.floatA">apps built end to end</span>
+        </div>
+        <div class="float-card float-card--b glass">
+          <strong>2025</strong><span data-i18n="hero.floatB">Modern Academy, Cairo</span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-hidden="true"><span></span></a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="about.kicker">01 — About</p>
+      <h2 class="section__title reveal" data-i18n="about.title">Business mind, builder's hands.</h2>
+      <div class="about__grid">
+        <div class="about__text">
+          <p class="reveal" data-i18n="about.p1">I'm Mohamed, a Business Information Systems student at Modern Academy in Cairo. My days sit between two worlds: business — marketing, cost accounting, logistics — and software, where I build Android apps from the first sketch to the APK on my phone.</p>
+          <p class="reveal" data-i18n="about.p2">I work with a team of AI agents the way a small studio works with engineers. I set the direction, decide how the product should feel, review every build on my own phone, and keep iterating until it holds up. Twelve apps so far: notes, budgets, flashcards, a timetable, a real-estate tracker, a 3D tennis game, and PreviewX, which builds Android projects on GitHub Actions.</p>
+          <p class="reveal" data-i18n="about.p3">The thread through all of it is taste — a calm surface, real depth, and nothing on screen that hasn't earned its place.</p>
+        </div>
+        <aside class="facts">
+          <div class="fact glass reveal">
+            <span class="fact__num" data-i18n="about.fact1n">12</span>
+            <span class="fact__label" data-i18n="about.fact1l">Android apps designed, built and delivered</span>
+          </div>
+          <div class="fact glass reveal">
+            <span class="fact__num" data-i18n="about.fact2n">2025</span>
+            <span class="fact__label" data-i18n="about.fact2l">Studying Business Information Systems, Modern Academy</span>
+          </div>
+          <div class="fact glass reveal">
+            <span class="fact__num" data-i18n="about.fact3n">2</span>
+            <span class="fact__label" data-i18n="about.fact3l">Languages of the work: Arabic and English</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section class="section" id="capabilities">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="cap.kicker">02 — What I do</p>
+      <h2 class="section__title reveal" data-i18n="cap.title">Five things I bring to a product.</h2>
+      <div class="cards">
+        <article class="card glass reveal" data-tilt>
+          <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></div>
+          <h3 data-i18n="cap1.title">Android engineering</h3>
+          <p class="card__meta">Kotlin · Jetpack Compose · Material 3</p>
+          <p data-i18n="cap1.desc">Complete apps, not demos: local storage, notifications, full RTL Arabic, dark theming and updates that install over the previous version.</p>
+        </article>
+        <article class="card glass reveal" data-tilt>
+          <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8.5v7L12 21 3 15.5v-7L12 3Z"/><path d="M12 3v18M3 8.5l9 5 9-5"/></svg></div>
+          <h3 data-i18n="cap2.title">Design systems &amp; motion</h3>
+          <p class="card__meta" data-i18n="cap2.meta">Liquid glass · depth · rhythm</p>
+          <p data-i18n="cap2.desc">One visual language across a dozen apps: real glass and refraction, glow, a floating bar, and animation that explains rather than decorates.</p>
+        </article>
+        <article class="card glass reveal" data-tilt>
+          <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2"/></svg></div>
+          <h3 data-i18n="cap3.title">AI-assisted product work</h3>
+          <p class="card__meta" data-i18n="cap3.meta">Briefing · review · iteration</p>
+          <p data-i18n="cap3.desc">Directing a team of agents from spec to signed-off build, and keeping the judgement — what ships, what gets rejected — in my own hands.</p>
+        </article>
+        <article class="card glass reveal" data-tilt>
+          <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V4M16 19v-7M22 19H2"/></svg></div>
+          <h3 data-i18n="cap4.title">Business &amp; marketing</h3>
+          <p class="card__meta" data-i18n="cap4.meta">Strategy · content · real estate</p>
+          <p data-i18n="cap4.desc">Trained in marketing strategy and content at Eventus; studying cost accounting, logistics, commercial law and operations.</p>
+        </article>
+        <article class="card glass reveal" data-tilt>
+          <div class="card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 3 7v10l9 4.5 9-4.5V7l-9-4.5Z"/><path d="M3 7l9 4.5L21 7M12 11.5v10"/></svg></div>
+          <h3 data-i18n="cap5.title">Web &amp; 3D</h3>
+          <p class="card__meta">three.js · WebGL · this page</p>
+          <p data-i18n="cap5.desc">Interactive 3D on the web that stays smooth on a mid-range phone, and degrades to something quiet when motion is off.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section section--work" id="work">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="work.kicker">03 — Selected work</p>
+      <h2 class="section__title reveal" data-i18n="work.title">Apps that live on a phone, not in a mockup.</h2>
+      <p class="section__sub reveal" data-i18n="work.sub">Every one below was designed, built, installed and tested on a real device.</p>
+      <div class="work">
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/><path d="M3 12.5 12 17l9-4.5M3 16.5 12 21l9-4.5"/></svg></div>
+          <div class="work__body">
+            <h3>PreviewX</h3>
+            <p data-i18n="w1.desc">Open a ZIP project on your phone, preview how it looks, and build its APK on GitHub Actions — no laptop in the loop.</p>
+            <p class="tags"><span>Kotlin</span><span>GitHub API</span><span>Actions</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <div class="work__body">
+            <h3>DotNote</h3>
+            <p data-i18n="w2.desc">Notes and tasks with twenty block types — tables, code, countdowns, media — offline, in Arabic and English, with version history.</p>
+            <p class="tags"><span>Compose</span><span>Material 3</span><span>Offline</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M18 9.5 21 8v8l-3-1.5"/></svg></div>
+          <div class="work__body">
+            <h3>Kalimati</h3>
+            <p data-i18n="w3.desc">English vocabulary that sticks: spaced repetition, pronunciation, typing quizzes, streaks and a weekly report.</p>
+            <p class="tags"><span>Kotlin</span><span>TTS</span><span>SRS</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <div class="work__body">
+            <h3>Jadwali</h3>
+            <p data-i18n="w4.desc">A weekly timetable that knows today's lectures, counts down to the next one and nudges fifteen minutes before.</p>
+            <p class="tags"><span>Compose</span><span>Notifications</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a3 3 0 0 1 3 3v9a2 2 0 0 1-2 2H5.5A2.5 2.5 0 0 1 3 16.5v-9Z"/><path d="M3 9h13a2 2 0 0 1 0 6H3"/></svg></div>
+          <div class="work__body">
+            <h3>Fadel</h3>
+            <p data-i18n="w5.desc">Enter what you have, log what you spend, and see what's left and how many days it has to last.</p>
+            <p class="tags"><span>Kotlin</span><span>Offline</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M4 21h16"/></svg></div>
+          <div class="work__body">
+            <h3>Aqarati</h3>
+            <p data-i18n="w6.desc">Real-estate projects as picture cards: units, photos, notes, an installment calculator and a side-by-side comparison.</p>
+            <p class="tags"><span>Compose</span><span>Calculator</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H19v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M8 7h7M8 11h7"/></svg></div>
+          <div class="work__body">
+            <h3 data-i18n="w7.title">Personal Library</h3>
+            <p data-i18n="w7.desc">An offline library for books and scans: PDF and image reader, folder scan, tags, series, favourites and backup.</p>
+            <p class="tags"><span>Compose</span><span>PDF</span><span>RTL</span></p>
+          </div>
+        </article>
+        <article class="work__item glass reveal" data-tilt>
+          <div class="work__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M4.5 8.5c4 2.5 11 2.5 15 0M4.5 15.5c4-2.5 11-2.5 15 0"/></svg></div>
+          <div class="work__body">
+            <h3 data-i18n="w8.title">Costa Tennis</h3>
+            <p data-i18n="w8.desc">A 3D tennis game built on a padel engine: club, tour and elite levels, real shot types, portrait and landscape play.</p>
+            <p class="tags"><span>three.js</span><span>Android</span></p>
+          </div>
+        </article>
+      </div>
+      <p class="work__note reveal" data-i18n="work.note">Also built: Lessa, My Task, Reminders, a voice studio and a padel world tour.</p>
+    </div>
+  </section>
+
+  <!-- STUDIES -->
+  <section class="section" id="studies">
+    <div class="wrap">
+      <p class="kicker reveal" data-i18n="study.kicker">04 — Studies &amp; experience</p>
+      <h2 class="section__title reveal" data-i18n="study.title">Learning the business, building the software.</h2>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__year">2025 —</span>
+          <div class="timeline__body">
+            <h3 data-i18n="t1.title">Modern Academy in Cairo</h3>
+            <p class="timeline__meta" data-i18n="t1.meta">Bachelor of Business Information Systems · English section</p>
+            <p data-i18n="t1.desc">Coursework across marketing, cost accounting, production and operations, logistics and supply chain, commercial law and business English.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__year">2026</span>
+          <div class="timeline__body">
+            <h3 data-i18n="t2.title">Marketing trainee · Eventus</h3>
+            <p class="timeline__meta" data-i18n="t2.meta">Marketing conference · digital content</p>
+            <p data-i18n="t2.desc">Produced and scripted promotional video for social channels and contributed to the content strategy behind a conference's reach.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__year">2026</span>
+          <div class="timeline__body">
+            <h3 data-i18n="t3.title">Certificate of Completion · Eventus</h3>
+            <p class="timeline__meta" data-i18n="t3.meta">Marketing Strategy Course</p>
+            <p data-i18n="t3.desc">A full strategy course, from positioning and audience to the content that carries it.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__year" data-i18n="t4.year">2026</span>
+          <div class="timeline__body">
+            <h3 data-i18n="t4.title">Independent app studio</h3>
+            <p class="timeline__meta" data-i18n="t4.meta">Android · Kotlin · AI engineering team</p>
+            <p data-i18n="t4.desc">Twelve apps taken from a sentence of an idea to an installed APK, each reviewed frame by frame on a phone.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section--contact" id="contact">
+    <div class="wrap">
+      <div class="contact glass reveal">
+        <div class="contact__copy">
+          <p class="kicker" data-i18n="contact.kicker">05 — Contact</p>
+          <h2 class="contact__title" data-i18n="contact.title">Let's build something worth keeping.</h2>
+          <p class="contact__sub" data-i18n="contact.sub">Open to internships, freelance app work and anything that needs a product built properly. I answer email fastest.</p>
+        </div>
+        <div class="contact__links">
+          <a class="linkrow" href="mailto:mohamed647463@gmail.com">
+            <span class="linkrow__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+            <span class="linkrow__text"><small data-i18n="contact.email">Email</small><strong>mohamed647463@gmail.com</strong></span>
+            <svg class="linkrow__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="linkrow" href="https://www.linkedin.com/in/mohamed-tarek-756bab232" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 10.5V17M7.5 7.6v.1M11.5 17v-3.6a2.4 2.4 0 0 1 4.8 0V17"/></svg></span>
+            <span class="linkrow__text"><small>LinkedIn</small><strong>in/mohamed-tarek</strong></span>
+            <svg class="linkrow__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <a class="linkrow" href="https://github.com/mohamedtareqws" target="_blank" rel="noopener">
+            <span class="linkrow__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20c-4 1.2-4-2.1-5.5-2.6M15 21v-3.4a3 3 0 0 0-.9-2.4c3-.3 6-1.5 6-6.6a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.5s-1.2-.4-3.8 1.4a13 13 0 0 0-6.8 0C5.4 1.1 4.2 1.5 4.2 1.5a4.8 4.8 0 0 0-.1 3.5A5.2 5.2 0 0 0 2.7 8.6c0 5 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V21"/></svg></span>
+            <span class="linkrow__text"><small>GitHub</small><strong>@mohamedtareqws</strong></span>
+            <svg class="linkrow__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+          <div class="linkrow linkrow--static">
+            <span class="linkrow__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <span class="linkrow__text"><small data-i18n="contact.locationLabel">Based in</small><strong data-i18n="contact.location">Cairo, Egypt</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p class="footer__name">© <span id="year">2026</span> Mohamed Tarek Salah</p>
+    <p class="footer__credit" data-i18n="footer.credit">Designed and built by Mohamed Tarek.</p>
+    <p class="footer__photo" data-i18n="footer.photo">Background photography from Pexels — free to use, credited with thanks.</p>
+  </div>
+</footer>
+  </section>
+
+</main>
+
+<nav class="dock glass" aria-label="Quick sections">
+  <a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></a>
+  <a href="#capabilities" aria-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13.5 12 18.5l9-5"/></svg></a>
+  <a href="#work" aria-label="Work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8.5 7V5.5A2 2 0 0 1 10.5 3.5h3a2 2 0 0 1 2 2V7"/></svg></a>
+  <a href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></a>
+</nav>
+
+<script src="three.min.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
